@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philip's Book Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#8B1538 0%,#4A0E1A 50%,#000 100%);color:#F5F5DC;overflow:hidden;height:100vh;display:flex;justify-content:center;align-items:center;transition:all .5s ease}
+    .animation-container{position:relative;width:100vw;height:100vh;overflow:hidden;transition:all .8s ease}
+    .animation-container.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .dust-particle{position:absolute;width:2px;height:2px;background:#FFD700;border-radius:50%;opacity:0;animation:dustFloat 8s infinite linear}
+    @keyframes dustFloat{0%{opacity:0;transform:translateY(100vh) translateX(0) scale(.5)}10%{opacity:.6;transform:translateY(90vh) translateX(20px) scale(1)}90%{opacity:.4;transform:translateY(10vh) translateX(80px) scale(.8)}100%{opacity:0;transform:translateY(-10px) translateX(100px) scale(.3)}}
+    .sun{position:absolute;top:15%;left:50%;transform:translateX(-50%);width:80px;height:80px;opacity:0;animation:sunAppear 3.5s ease-out}
+    .sun-core{width:100%;height:100%;background:radial-gradient(circle,#FFFF88 0%,#FFD700 60%,#FFA500 100%);border-radius:50%;box-shadow:0 0 40px rgba(255,255,0,.8),0 0 80px rgba(255,215,0,.4),0 0 120px rgba(255,165,0,.2);animation:sunGlow 2s ease-in-out infinite alternate}
+    .sun-rays{position:absolute;top:50%;left:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border:1px solid rgba(255,255,0,.3);border-radius:50%;animation:sunRotate 4s linear infinite}
+    .sun-rays::before{content:'';position:absolute;top:50%;left:50%;width:160px;height:160px;margin:-80px 0 0 -80px;border:1px solid rgba(255,215,0,.2);border-radius:50%}
+    @keyframes sunAppear{0%{opacity:0;transform:translateX(-50%) scale(.3)}20%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+    @keyframes sunGlow{0%{box-shadow:0 0 40px rgba(255,255,0,.6),0 0 80px rgba(255,215,0,.3),0 0 120px rgba(255,165,0,.1)}100%{box-shadow:0 0 60px rgba(255,255,0,.9),0 0 100px rgba(255,215,0,.5),0 0 140px rgba(255,165,0,.3)}}
+    @keyframes sunRotate{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+    .icarus{position:absolute;bottom:20%;left:30%;width:40px;height:30px;opacity:0;animation:icarusJourney 3.5s ease-in-out}
+    .icarus-body{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:3px;height:15px;background:#FFD700;border-radius:2px}
+    .icarus-head{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:4px;height:4px;background:#FFD700;border-radius:50%}
+    .icarus-arms{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:8px;height:1px;background:#FFD700;border-radius:1px}
+    .wing-left,.wing-right{position:absolute;bottom:8px;width:12px;height:8px;border:1px solid #FFD700;border-radius:60% 40% 70% 30%;background:transparent;animation:wingFlap .3s ease-in-out infinite alternate}
+    .wing-left{left:-8px;transform-origin:right center}
+    .wing-right{right:-8px;transform-origin:left center;animation:wingFlapRight .3s ease-in-out infinite alternate}
+    @keyframes wingFlap{0%{transform:rotate(-15deg) scaleY(1)}100%{transform:rotate(15deg) scaleY(.8)}}
+    @keyframes wingFlapRight{0%{transform:rotate(15deg) scaleY(1)}100%{transform:rotate(-15deg) scaleY(.8)}}
+    @keyframes icarusJourney{0%{opacity:1;transform:translate(0,0) rotate(0)}30%{opacity:1;transform:translate(100px,-150px) rotate(-10deg)}50%{opacity:1;transform:translate(180px,-220px) rotate(-15deg)}60%{opacity:1;transform:translate(200px,-240px) rotate(-20deg)}70%{opacity:.8;transform:translate(220px,-200px) rotate(10deg)}85%{opacity:.6;transform:translate(250px,-100px) rotate(45deg)}100%{opacity:.3;transform:translate(280px,50px) rotate(90deg)}}
+    .wing-particle{position:absolute;width:2px;height:2px;background:#FFD700;border-radius:50%;opacity:0;pointer-events:none}
+    .wing-particle:nth-child(1){animation:wingDissolve1 1.5s ease-out 2s forwards}
+    .wing-particle:nth-child(2){animation:wingDissolve2 1.8s ease-out 2.1s forwards}
+    .wing-particle:nth-child(3){animation:wingDissolve3 1.6s ease-out 2.2s forwards}
+    .wing-particle:nth-child(4){animation:wingDissolve4 1.7s ease-out 2.3s forwards}
+    @keyframes wingDissolve1{0%{opacity:1;transform:translate(200px,-240px)}100%{opacity:0;transform:translate(180px,-180px) rotate(180deg)}}
+    @keyframes wingDissolve2{0%{opacity:1;transform:translate(210px,-235px)}100%{opacity:0;transform:translate(240px,-190px) rotate(-90deg)}}
+    @keyframes wingDissolve3{0%{opacity:1;transform:translate(190px,-245px)}100%{opacity:0;transform:translate(160px,-200px) rotate(270deg)}}
+    @keyframes wingDissolve4{0%{opacity:1;transform:translate(205px,-230px)}100%{opacity:0;transform:translate(220px,-170px) rotate(45deg)}}
+    .ripple{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:4px;height:4px;border:2px solid #FFD700;border-radius:50%;background:transparent;opacity:0;animation:rippleExpand 2s ease-out 2.8s forwards}
+    @keyframes rippleExpand{0%{width:4px;height:4px;opacity:1;border-width:2px}25%{width:100px;height:100px;opacity:.8;border-width:2px}50%{width:300px;height:300px;opacity:.6;border-width:1px}75%{width:600px;height:600px;opacity:.4;border-width:1px}90%{width:1200px;height:1200px;opacity:.2;border-width:1px}100%{width:2000px;height:2000px;opacity:0;border-width:0}}
+    .background-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;opacity:0;animation:backgroundFade 1s ease-in 3.2s forwards}
+    @keyframes backgroundFade{0%{opacity:0}100%{opacity:1}}
+    .title-container{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;animation:titleAppear 1.5s ease-out 3.8s forwards}
+    .main-title{font-family:'Cinzel',serif;font-size:3.5rem;color:#FFD700;margin-bottom:1rem;text-shadow:0 0 20px rgba(255,215,0,.5);animation:titleGlow 2s ease-in-out infinite alternate}
+    .subtitle{font-family:'Inter',sans-serif;font-size:1.3rem;color:#F5F5DC;font-weight:300;letter-spacing:.1em;opacity:.9}
+    @keyframes titleAppear{0%{opacity:0;transform:translate(-50%,-50%) translateY(30px)}100%{opacity:1;transform:translate(-50%,-50%) translateY(0)}}
+    @keyframes titleGlow{0%{text-shadow:0 0 20px rgba(255,215,0,.4),0 0 40px rgba(255,215,0,.2)}100%{text-shadow:0 0 30px rgba(255,215,0,.7),0 0 60px rgba(255,215,0,.3)}}
+    .sparkle{position:absolute;width:4px;height:4px;background:#FFD700;border-radius:50%;opacity:0;animation:sparkleEffect 2s ease-in-out infinite}
+    .sparkle:nth-child(1){top:20%;left:10%;animation-delay:4s}
+    .sparkle:nth-child(2){top:30%;right:15%;animation-delay:4.5s}
+    .sparkle:nth-child(3){bottom:25%;left:20%;animation-delay:5s}
+    .sparkle:nth-child(4){bottom:35%;right:10%;animation-delay:5.5s}
+    @keyframes sparkleEffect{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.5)}}
+    .enter-button{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);padding:1rem 2.5rem;background:transparent;border:2px solid #FFD700;color:#FFD700;font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:400;letter-spacing:.05em;cursor:pointer;transition:all .4s ease;opacity:0;animation:enterButtonAppear 1s ease-out 4.5s forwards;border-radius:2px;overflow:hidden;z-index:100}
+    .enter-button::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,.2),transparent);transition:left .6s ease}
+    .enter-button:hover{background:rgba(255,215,0,.1);box-shadow:0 0 25px rgba(255,215,0,.4);transform:translateX(-50%) translateY(-2px)}
+    .enter-button:hover::before{left:100%}
+    @keyframes enterButtonAppear{0%{opacity:0;transform:translateX(-50%) translateY(20px)}100%{opacity:1;transform:translateX(-50%) translateY(0)}}
+    .website-content{position:fixed;top:0;left:0;width:100%;height:100vh;background:linear-gradient(135deg,#8B1538 0%,#4A0E1A 50%,#000 100%);opacity:0;visibility:hidden;transition:all .8s ease-in-out;overflow-y:auto;z-index:1000}
+    .website-content.visible{opacity:1;visibility:visible}
+    .header{text-align:center;padding:4rem 2rem;position:relative}
+    .title{font-family:'Cinzel',serif;font-size:4rem;color:#FFD700;margin-bottom:1rem;text-shadow:0 0 30px rgba(255,215,0,.5);animation:titleGlow 3s ease-in-out infinite alternate}
+    .tagline{font-size:1.5rem;color:#F5F5DC;font-weight:300;letter-spacing:.1em;margin-bottom:3rem}
+    .enter-site-btn{display:inline-block;padding:1rem 3rem;background:transparent;border:2px solid #FFD700;color:#FFD700;text-decoration:none;font-size:1.2rem;font-weight:500;letter-spacing:.05em;transition:all .4s ease;position:relative;overflow:hidden}
+    .enter-site-btn:hover{background:rgba(255,215,0,.1);box-shadow:0 0 30px rgba(255,215,0,.4);transform:translateY(-2px)}
+    .main-content{max-width:1200px;margin:0 auto;padding:4rem 2rem}
+    .section{margin-bottom:6rem;opacity:0;transform:translateY(30px);transition:all .8s ease}
+    .section.visible{opacity:1;transform:translateY(0)}
+    .section h2{font-family:'Cinzel',serif;font-size:2.5rem;color:#FFD700;text-align:center;margin-bottom:3rem;text-shadow:0 0 15px rgba(255,215,0,.3)}
+    .about-content{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center}
+    .about-illustration{text-align:center}
+    .quill-svg{width:200px;height:300px;filter:drop-shadow(0 4px 20px rgba(255,215,0,.2))}
+    .about-text p{color:#F5F5DC;line-height:1.8;margin-bottom:1.5rem;font-size:1.1rem}
+    .testimonials-carousel{max-width:800px;margin:0 auto;text-align:center}
+    .testimonial-container{position:relative;height:200px;overflow:hidden}
+    .testimonial{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease-in-out;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem}
+    .testimonial.active{opacity:1}
+    .testimonial p{color:#F5F5DC;font-size:1.2rem;line-height:1.6;font-style:italic;margin-bottom:1rem;text-align:center}
+    .testimonial-type{color:#FFD700;font-size:.9rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+    .testimonial-dots{display:flex;justify-content:center;gap:.8rem;margin-top:2rem}
+    .testimonial-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,215,0,.3);cursor:pointer;transition:all .3s ease}
+    .testimonial-dot.active{background:#FFD700;box-shadow:0 0 8px rgba(255,215,0,.5)}
+    .testimonial-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.7);border:2px solid #FFD700;color:#FFD700;font-size:1.5rem;width:40px;height:40px;border-radius:50%;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;justify-content:center;z-index:10}
+    .testimonial-btn:hover{background:rgba(255,215,0,.2);box-shadow:0 0 15px rgba(255,215,0,.4)}
+    .testimonial-prev-btn{left:10px}
+    .testimonial-next-btn{right:10px}
+    .courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+    .course-card{background:rgba(0,0,0,.3);border:1px solid rgba(255,215,0,.3);border-radius:8px;padding:2rem;transition:all .3s ease;position:relative;overflow:hidden}
+    .course-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,.1),transparent);transition:left .6s ease}
+    .course-card:hover{border-color:#FFD700;box-shadow:0 4px 20px rgba(255,215,0,.2);transform:translateY(-2px)}
+    .course-card:hover::before{left:100%}
+    .course-card h3{font-family:'Cinzel',serif;color:#FFD700;margin-bottom:1rem;font-size:1.5rem}
+    .course-card p{color:#F5F5DC;line-height:1.6;margin-bottom:1rem}
+    .contact-intro{font-size:1.2rem;color:#F5F5DC;margin-bottom:3rem;font-style:italic;text-align:center}
+    .contact-form{max-width:600px;margin:0 auto 3rem;text-align:left}
+    .form-group{margin-bottom:2rem}
+    .form-group label{display:block;color:#FFD700;margin-bottom:.5rem;font-weight:500}
+    .form-group input,.form-group textarea{width:100%;padding:1rem;background:rgba(0,0,0,.3);border:1px solid rgba(255,215,0,.3);border-radius:4px;color:#F5F5DC;font-family:'Inter',sans-serif;transition:all .3s ease}
+    .form-group input:focus,.form-group textarea:focus{outline:none;border-color:#FFD700;box-shadow:0 0 10px rgba(255,215,0,.2)}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(245,245,220,.5)}
+    .submit-btn{background:transparent;border:2px solid #FFD700;color:#FFD700;padding:1rem 3rem;font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:500;cursor:pointer;transition:all .4s ease;position:relative;overflow:hidden}
+    .submit-btn:hover{background:rgba(255,215,0,.1);box-shadow:0 0 25px rgba(255,215,0,.4);transform:translateY(-2px)}
+    .reframe-page{position:fixed;top:0;left:0;width:100%;height:100vh;background:linear-gradient(135deg,#8B1538 0%,#4A0E1A 50%,#000 100%);opacity:0;visibility:hidden;transition:all .8s ease-in-out;z-index:2000;overflow-y:auto}
+    .reframe-page.visible{opacity:1;visibility:visible}
+    .reframe-header{padding:2rem;text-align:center;position:relative}
+    .back-button{position:absolute;left:2rem;top:2rem;background:transparent;border:2px solid #FFD700;color:#FFD700;padding:.8rem 1.5rem;font-family:'Inter',sans-serif;font-size:1rem;cursor:pointer;transition:all .3s ease;border-radius:4px}
+    .back-button:hover{background:rgba(255,215,0,.1);box-shadow:0 0 15px rgba(255,215,0,.3)}
+    .reframe-title{font-family:'Cinzel',serif;font-size:3rem;color:#FFD700;text-shadow:0 0 20px rgba(255,215,0,.5);margin-top:1rem}
+    .carousel-container{max-width:800px;margin:2rem auto;position:relative;padding:0 2rem}
+    .carousel{position:relative;width:100%;height:700px;overflow:hidden;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+    .carousel-slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease-in-out;display:flex;align-items:center;justify-content:center}
+    .carousel-slide.active{opacity:1}
+    .carousel-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+    .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.7);border:2px solid #FFD700;color:#FFD700;font-size:2rem;width:50px;height:50px;border-radius:50%;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;justify-content:center}
+    .carousel-btn:hover{background:rgba(255,215,0,.2);box-shadow:0 0 15px rgba(255,215,0,.4)}
+    .prev-btn{left:-25px}
+    .next-btn{right:-25px}
+    .carousel-dots{display:flex;justify-content:center;gap:1rem;margin-top:2rem}
+    .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,215,0,.3);cursor:pointer;transition:all .3s ease}
+    .dot.active{background:#FFD700;box-shadow:0 0 10px rgba(255,215,0,.5)}
+    @media(max-width:768px){.main-title{font-size:2.5rem}.subtitle{font-size:1.1rem}.sun{width:60px;height:60px}.title{font-size:2.5rem}.tagline{font-size:1.2rem}.about-content{grid-template-columns:1fr;text-align:center}.courses-grid{grid-template-columns:1fr}.testimonial-container{height:250px}.testimonial p{font-size:1.1rem}.reframe-title{font-size:2rem}.back-button{position:static;margin-bottom:1rem}.carousel{height:300px}.carousel-btn{width:40px;height:40px;font-size:1.5rem}}
+  </style>
+</head>
+<body>
+  <div class="animation-container">
+    <div class="dust-particle" style="left:10%;animation-delay:0s"></div>
+    <div class="dust-particle" style="left:20%;animation-delay:1s"></div>
+    <div class="dust-particle" style="left:30%;animation-delay:2s"></div>
+    <div class="dust-particle" style="left:40%;animation-delay:.5s"></div>
+    <div class="dust-particle" style="left:50%;animation-delay:1.5s"></div>
+    <div class="dust-particle" style="left:60%;animation-delay:2.5s"></div>
+    <div class="dust-particle" style="left:70%;animation-delay:.8s"></div>
+    <div class="dust-particle" style="left:80%;animation-delay:1.8s"></div>
+    <div class="dust-particle" style="left:90%;animation-delay:2.8s"></div>
+    <div class="sun"><div class="sun-core"></div><div class="sun-rays"></div></div>
+    <div class="icarus"><div class="icarus-head"></div><div class="icarus-body"></div><div class="icarus-arms"></div><div class="wing-left"></div><div class="wing-right"></div></div>
+    <div class="wing-particle"></div><div class="wing-particle"></div><div class="wing-particle"></div><div class="wing-particle"></div>
+    <div class="ripple"></div>
+    <div class="background-overlay"></div>
+    <div class="title-container">
+      <h1 class="main-title" id="mainTitle">Philip's Book Club</h1>
+      <p class="subtitle" id="subtitle">#1 in Teaching Students How to Think, Not Memorize</p>
+      <div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div>
+    </div>
+    <button class="enter-button" id="enterButton">Enter the Club</button>
+  </div>
+
+  <div class="website-content" id="websiteContent">
+    <header class="header">
+      <h1 class="title" id="websiteTitle">Philip's Book Club</h1>
+      <p class="tagline" id="websiteTagline">#1 in Teaching Students How to Think, Not Memorize</p>
+    </header>
+    <main class="main-content">
+      <section class="section" id="about">
+        <h2>Why Your Child's "A" Doesn't Matter</h2>
+        <div class="about-content">
+          <div class="about-illustration">
+            <svg class="quill-svg" viewBox="0 0 200 300">
+              <path d="M50 250 Q100 200 150 50 Q160 30 170 20 L175 25 Q165 35 155 55 Q105 205 55 255 Z" fill="none" stroke="#FFD700" stroke-width="3"/>
+              <circle cx="172" cy="22" r="5" fill="#FFD700" opacity="0.7"/>
+              <path d="M50 250 L70 260 L55 270 Z" fill="#FFD700"/>
+              <path d="M80 220 Q120 200 140 180" fill="none" stroke="#FFD700" stroke-width="1"/>
+              <path d="M85 230 Q125 210 145 190" fill="none" stroke="#FFD700" stroke-width="1"/>
+              <path d="M90 240 Q130 220 150 200" fill="none" stroke="#FFD700" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="about-text">
+            <p>A's in humanities courses only represent that the student can summarize or regurgitate the material. It's the bare minimum.</p>
+            <p>90% of high schools do not teach what Ivy Leagues are looking for the most in an applicant: intellectual curiosity.</p>
+            <p>Philip's Book Club teaches students to read, write, and think deeply. We help your child develop intrinsic motivation to learn new concepts, ask "why" and "how" questions, connect ideas, challenge assumptions, and go beyond surface-level answers.</p>
+            <p>At school, your child will learn to speak up in class, tackle new ideas with confidence, and form original perspectives.</p>
+            <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,215,0,.2)">
+              <p style="color:#FFD700;font-size:.95rem;line-height:1.6">人文学科的A成绩，只能说明学生会复述或总结课堂内容——这是最基本的要求。</p>
+              <p style="color:#FFD700;font-size:.95rem;line-height:1.6">但事实是，90%的学校都没有教授常春藤名校最看重的能力：「求知欲」。</p>
+              <p style="color:#FFD700;font-size:.95rem;line-height:1.6">在 Philip's Book Club，我们教学生如何深入地阅读、写作与思考。</p>
+              <p style="color:#FFD700;font-size:.95rem;line-height:1.6">我们帮助孩子培养内在的学习动力，主动探索新概念，勇于提出"为什么"和"如何"的问题，连接思想，质疑假设，并超越表层理解。</p>
+              <p style="color:#FFD700;font-size:.95rem;line-height:1.6">在学校里，你的孩子将学会自信地发言、积极应对新挑战，并形成自己独立的观点。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="stats">
+        <div style="text-align:center;padding:3rem 0;background:rgba(0,0,0,.2);border-radius:8px;margin-bottom:4rem">
+          <div style="display:flex;justify-content:center;gap:4rem;flex-wrap:wrap">
+            <div style="color:#FFD700;font-size:2.5rem;font-weight:600">50+<br><span style="font-size:1rem;color:#F5F5DC">Students</span></div>
+            <div style="color:#FFD700;font-size:2.5rem;font-weight:600">4<br><span style="font-size:1rem;color:#F5F5DC">States</span></div>
+            <div style="color:#FFD700;font-size:2.5rem;font-weight:600">70%<br><span style="font-size:1rem;color:#F5F5DC">Jump in Classroom Participation</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="testimonials">
+        <h2>What Parents &amp; Students Say</h2>
+        <div class="testimonials-carousel">
+          <div class="testimonial-container">
+            <button class="testimonial-btn testimonial-prev-btn" id="testimonialPrevBtn">&#8249;</button>
+            <button class="testimonial-btn testimonial-next-btn" id="testimonialNextBtn">&#8250;</button>
+            <div class="testimonial active"><p>"[My child] has been reading every night before falling asleep on his bed. I was not aware that he was doing that voluntarily."</p><span class="testimonial-type">Parent</span></div>
+            <div class="testimonial"><p>"My child started to develop reading habits influenced by Philip's classes, and now he is reading a book with a new view and thought learned from Philip - I never saw these effects from many other reading/writing seminar/camp I signed up for him. If you're seeking a reading class which will lead your child to a right track, you find it here and witness the difference it makes."</p><span class="testimonial-type">Parent</span></div>
+            <div class="testimonial"><p>"My son expanded his comfort zone about reading different genres, improved his critical thinking skills, and prepared him to participate in high school class discussions. He is so interested in the materials Philip prepared so these days he reads every day."</p><span class="testimonial-type">Parent</span></div>
+            <div class="testimonial"><p>"Philip leaves feedback for each of his students. I highly appreciate that."</p><span class="testimonial-type">Parent</span></div>
+            <div class="testimonial"><p>"I thought the last five weeks were very fun and interesting. I wasn't that excited to join in the beginning but after the first class I was looking forward to each week's readings."</p><span class="testimonial-type">Student</span></div>
+            <div class="testimonial"><p>"I think that each class was very fun, and even if you don't like the subject for one class, there is always the next class with a different topic! Some of the activities are really fun and educational! The five weeks went by way faster than I expected."</p><span class="testimonial-type">Student</span></div>
+            <div class="testimonial"><p>"One way of thinking that has changed for me is how I look at readings now. I used to just read the readings, but now I sometimes think about the author's deeper meaning or other uses for the readings."</p><span class="testimonial-type">Student</span></div>
+            <div class="testimonial"><p>"Philip is one of the most engaging teachers I have ever had. I really enjoyed every class and look forward to future classes."</p><span class="testimonial-type">Student</span></div>
+          </div>
+          <div class="testimonial-dots">
+            <span class="testimonial-dot active" data-testimonial="0"></span>
+            <span class="testimonial-dot" data-testimonial="1"></span>
+            <span class="testimonial-dot" data-testimonial="2"></span>
+            <span class="testimonial-dot" data-testimonial="3"></span>
+            <span class="testimonial-dot" data-testimonial="4"></span>
+            <span class="testimonial-dot" data-testimonial="5"></span>
+            <span class="testimonial-dot" data-testimonial="6"></span>
+            <span class="testimonial-dot" data-testimonial="7"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="courses">
+        <h2>Courses</h2>
+        <div class="courses-grid">
+          <div class="course-card">
+            <h3>Reading Survey Course (5 Weeks)</h3>
+            <p>10 students seminar. 5-9th grade. Challenges students to read diverse texts like John Steinbeck, Machiavelli, and Bradbury. Best introductory course.</p>
+          </div>
+          <div class="course-card" id="reframeCard" style="cursor:pointer">
+            <h3>Reframe: 5 Weeks Masterclass</h3>
+            <p>15 students. 5 Princeton graduates. 6-11th grade. This course stretches beyond reading or writing. We teach your child to reframe what they learn and memorize so they grow from good students to great students with topics in writing, psychology, linguistics, art, history, and science fiction storytelling.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="reading-list">
+        <h2><a href="https://philipsbookclub.github.io/philips-book-diviner/" target="_blank" rel="noopener noreferrer" style="color:#FFD700;text-decoration:none">Free Monthly Reading List</a></h2>
+        <div style="text-align:center;padding:2rem;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid rgba(255,215,0,.3)">
+          <p style="color:#F5F5DC;font-size:1.2rem;margin-bottom:1.5rem">Discover curated book recommendations updated monthly</p>
+          <a href="https://philipsbookclub.github.io/philips-book-diviner/" target="_blank" rel="noopener noreferrer" class="enter-site-btn">Explore Reading List</a>
+        </div>
+      </section>
+
+      <section class="section" id="webinar">
+        <h2>Webinar with CAPA Nova: Does Your Child Hate Reading?</h2>
+        <div style="text-align:center;padding:2rem;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid rgba(255,215,0,.3)">
+          <p style="color:#F5F5DC;font-size:1.2rem;margin-bottom:1.5rem">Watch Philip discuss strategies to help children develop a love for reading</p>
+          <a href="https://www.youtube.com/watch?v=OBBGtOqkO5A" target="_blank" rel="noopener noreferrer" class="enter-site-btn">Watch Webinar</a>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>Interested? Leave Your Contact Information</h2>
+        <p class="contact-intro">Let's talk about stories, ideas, and how to read differently.</p>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" required></div>
+          <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+          <div class="form-group"><label for="interest">Interest/Message</label><textarea id="interest" name="interest" rows="4" placeholder="Enter your city, state, and your child's grade."></textarea></div>
+          <button type="submit" class="submit-btn">Join the Club</button>
+        </form>
+        <div style="background:rgba(0,0,0,.3);border:1px solid rgba(255,215,0,.3);border-radius:8px;padding:2rem;text-align:center;margin-top:3rem">
+          <p style="color:#FFD700;font-size:1.2rem;margin-bottom:1rem">philipsbookclub2022@gmail.com</p>
+          <p style="color:#F5F5DC;font-size:1.1rem">Wechat ID: donquixote2002</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="reframe-page" id="reframePage">
+    <div class="reframe-header">
+      <button class="back-button" id="backButton">&#8592; Back to Homepage</button>
+      <h1 class="reframe-title">Reframe: 5 Weeks Masterclass</h1>
+    </div>
+    <div class="carousel-container">
+      <div class="carousel" id="carousel">
+        <div class="carousel-slide active"><img src="https://lh3.googleusercontent.com/d/1B1niUUrlWvBGzQaYqQuRkSYv6NePJKzP" alt="Reframe Course Material 1" onerror="this.style.display='none'"></div>
+        <div class="carousel-slide"><img src="https://lh3.googleusercontent.com/d/1o3BOBD55sl7aNY3uZlq77PQC_I3G4Krq" alt="Reframe Course Material 2" onerror="this.style.display='none'"></div>
+        <div class="carousel-slide"><img src="https://lh3.googleusercontent.com/d/1QWxEjE3EiYPGHSkxCDq8M2lWOAVUHM_f" alt="Reframe Course Material 3" onerror="this.style.display='none'"></div>
+        <div class="carousel-slide"><img src="https://lh3.googleusercontent.com/d/1NuTFDekt3nE9jTa3eVppq1YiGA0EdmWi" alt="Reframe Course Material 4" onerror="this.style.display='none'"></div>
+        <div class="carousel-slide"><img src="https://lh3.googleusercontent.com/d/1Pg24VcQ0TUKQQNtZ3CSxD4U7OU942Be3" alt="Reframe Course Material 5" onerror="this.style.display='none'"></div>
+      </div>
+      <button class="carousel-btn prev-btn" id="prevBtn">&#8249;</button>
+      <button class="carousel-btn next-btn" id="nextBtn">&#8250;</button>
+      <div class="carousel-dots">
+        <span class="dot active" data-slide="0"></span>
+        <span class="dot" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+        <span class="dot" data-slide="3"></span>
+        <span class="dot" data-slide="4"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const enterButton=document.getElementById('enterButton');
+      const websiteContent=document.getElementById('websiteContent');
+      const animationContainer=document.querySelector('.animation-container');
+      enterButton.addEventListener('click',()=>{
+        animationContainer.classList.add('hidden');
+        websiteContent.classList.add('visible');
+        document.body.style.overflow='auto';
+        document.body.style.height='auto';
+        document.body.style.display='block';
+        setTimeout(()=>{
+          document.querySelectorAll('.section').forEach((s,i)=>{
+            setTimeout(()=>s.classList.add('visible'),i*200);
+          });
+        },500);
+      });
+
+      let currentTestimonial=0;
+      const testimonials=document.querySelectorAll('.testimonial');
+      const testimonialDots=document.querySelectorAll('.testimonial-dot');
+      let testimonialInterval;
+      function showTestimonial(i){
+        testimonials.forEach(t=>t.classList.remove('active'));
+        testimonialDots.forEach(d=>d.classList.remove('active'));
+        testimonials[i].classList.add('active');
+        testimonialDots[i].classList.add('active');
+        currentTestimonial=i;
+      }
+      function nextTestimonial(){currentTestimonial=(currentTestimonial+1)%testimonials.length;showTestimonial(currentTestimonial);}
+      function startTC(){testimonialInterval=setInterval(nextTestimonial,8000);}
+      function stopTC(){clearInterval(testimonialInterval);}
+      testimonialDots.forEach((d,i)=>{d.addEventListener('click',()=>{stopTC();showTestimonial(i);setTimeout(startTC,1000);});});
+      document.getElementById('testimonialPrevBtn').addEventListener('click',()=>{stopTC();currentTestimonial=currentTestimonial>0?currentTestimonial-1:testimonials.length-1;showTestimonial(currentTestimonial);setTimeout(startTC,1000);});
+      document.getElementById('testimonialNextBtn').addEventListener('click',()=>{stopTC();nextTestimonial();setTimeout(startTC,1000);});
+      startTC();
+
+      const reframeCard=document.getElementById('reframeCard');
+      const reframePage=document.getElementById('reframePage');
+      const backButton=document.getElementById('backButton');
+      reframeCard.addEventListener('click',()=>reframePage.classList.add('visible'));
+      backButton.addEventListener('click',()=>reframePage.classList.remove('visible'));
+
+      let currentSlide=0;
+      const slides=document.querySelectorAll('.carousel-slide');
+      const dots=document.querySelectorAll('.dot');
+      function showSlide(i){slides.forEach(s=>s.classList.remove('active'));dots.forEach(d=>d.classList.remove('active'));slides[i].classList.add('active');dots[i].classList.add('active');currentSlide=i;}
+      document.getElementById('prevBtn').addEventListener('click',()=>{currentSlide=currentSlide>0?currentSlide-1:slides.length-1;showSlide(currentSlide);});
+      document.getElementById('nextBtn').addEventListener('click',()=>{currentSlide=currentSlide<slides.length-1?currentSlide+1:0;showSlide(currentSlide);});
+      dots.forEach((d,i)=>d.addEventListener('click',()=>showSlide(i)));
+
+      const contactForm=document.getElementById('contactForm');
+      contactForm.addEventListener('submit',(e)=>{
+        e.preventDefault();
+        const submitBtn=contactForm.querySelector('.submit-btn');
+        const orig=submitBtn.textContent;
+        const fd=new FormData(contactForm);
+        const subj=encodeURIComponent("New Inquiry from Philip's Book Club Website");
+        const body=encodeURIComponent(`Name: ${fd.get('name')}\nEmail: ${fd.get('email')}\nMessage: ${fd.get('interest')}`);
+        window.open(`mailto:philipsbookclub2022@gmail.com?subject=${subj}&body=${body}`,'_blank');
+        submitBtn.textContent='Email Opened! \u2728';
+        submitBtn.style.background='rgba(255,215,0,.2)';
+        setTimeout(()=>{submitBtn.textContent=orig;submitBtn.style.background='transparent';contactForm.reset();},3000);
+      });
+    });
+  </script>
+</body>
+</html>
